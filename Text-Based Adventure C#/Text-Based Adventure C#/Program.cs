@@ -3,6 +3,7 @@
     internal class Program
     {
         /* 
+        PLAN:
         Setting:Dinosaurus  Apocalypse
         Genre: Actie, Thriller, Survival
         Unieke Functie(s):HondDino Companion Mechanic(verzorgen, trainen, etc), Vecht Systeem, Inventory, Looting zoals een extraction shooter(Ambitieus).
@@ -26,7 +27,18 @@
 
         static void Main(string[] args)
         {
-            Console.WriteLine("Hallo");
+            Console.WriteLine("=== Dinosaurus Apocalypse ===");
+            Console.Write("Enter your name: ");
+
+            string? playerName = Console.ReadLine();
+
+            Player player = new Player(playerName);
+
+            player.AddItem("Medkit");
+            player.AddScore(10);
+            player.ChangeKarma(5);
+
+            player.ShowStatus();
         }
     }
 }
